@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Trope Census · Ep. 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chrome:#26262b; --paper:#fffdf7; --ink:#141414; --ink-2:#55555c; --ink-3:#8a8a92; --rule:#e6e2d8;
+  --cap:#fff1a8; --sys-a:#0c2350; --sys-b:#081634; --sys-line:#7fd0ff; --sys-ink:#e8f6ff;
+  --c1:#257de0; --c2:#f47230; --c3:#00b894; --c4:#f2a600; --c5:#ee7fac; --c6:#6a4ce2; --up:#d93a3b; --down:#257de0;
+  --body:"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Archivo Black","Arial Black",Impact,sans-serif;
+  --kr:"Black Han Sans","Noto Sans KR",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--chrome)}
+body{margin:0;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;background:var(--chrome)}
+.strip{max-width:780px;margin:0 auto;background:var(--paper);padding:0 0 60px;box-shadow:0 0 0 1px #000,0 30px 80px rgba(0,0,0,.45)}
+/* reader chrome */
+.topbar{position:sticky;top:0;z-index:5;background:#111;color:#cfcfd4;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;padding:9px 16px;letter-spacing:.02em}
+.topbar b{color:#fff;font-weight:700}
+.topbar .prog{position:absolute;left:0;bottom:0;height:2px;background:var(--c4);width:0}
+/* panels */
+.panel{position:relative;margin:0 22px;border:3px solid var(--ink);background:#fff}
+.panel.pad{padding:22px}
+.gutter{height:64px}
+.gutter.s{height:28px}
+.gutter.l{height:120px}
+.tone::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(var(--ink) 0.9px,transparent 1.2px);background-size:7px 7px;opacity:.10}
+.tone-dark{background:#13182a;color:#fff}
+.tone-dark::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(#fff 0.8px,transparent 1.1px);background-size:6px 6px;opacity:.07}
+/* narration caption boxes */
+.cap{display:inline-block;background:var(--cap);border:2.5px solid var(--ink);padding:8px 14px;font-weight:700;font-size:15.5px;line-height:1.45;max-width:86%;box-shadow:3px 3px 0 var(--ink)}
+.capwrap{padding:0 22px}
+.capwrap.r{text-align:right}
+.capwrap .cap{text-align:left}
+.chap{font-family:var(--display);font-size:13px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:2px;color:#6b5400}
+/* speech bubbles */
+.bubble{position:relative;display:inline-block;background:#fff;border:2.5px solid var(--ink);border-radius:26px;padding:12px 18px;font-weight:600;font-size:16px;line-height:1.45;max-width:82%}
+.bubble::before{content:"";position:absolute;left:34px;bottom:-19px;border-style:solid;border-width:19px 0 0 22px;border-color:var(--ink) transparent transparent transparent}
+.bubble::after{content:"";position:absolute;left:37.5px;bottom:-13px;border-style:solid;border-width:14px 0 0 15px;border-color:#fff transparent transparent transparent}
+.bubble.r::before{left:auto;right:34px;border-width:19px 22px 0 0}
+.bubble.r::after{left:auto;right:37.5px;border-width:14px 15px 0 0}
+.bubble b{background:linear-gradient(transparent 58%,#ffe27a 58%)}
+.shout{font-family:var(--kr);font-size:clamp(44px,9vw,76px);line-height:1;color:var(--ink);-webkit-text-stroke:0;transform:rotate(-6deg);display:inline-block;text-shadow:3px 3px 0 var(--c4)}
+/* system window */
+.sys{position:relative;background:linear-gradient(180deg,var(--sys-a),var(--sys-b));color:var(--sys-ink);border:1.5px solid var(--sys-line);border-radius:6px;
+  box-shadow:0 0 0 1px #1b4a8f inset,0 0 22px rgba(90,190,255,.35);padding:16px 18px;font-family:var(--mono);font-size:13.5px;line-height:1.6}
+.sys .hd{text-align:center;font-weight:700;letter-spacing:.14em;color:#bfe9ff;border-bottom:1px solid rgba(127,208,255,.45);padding-bottom:8px;margin-bottom:10px}
+.sys .kv{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted rgba(127,208,255,.25);padding:3px 0}
+.sys .kv b{color:#fff}
+.sys .dim{color:#8fb6d6}
+.sys .tag{display:inline-block;border:1px solid rgba(127,208,255,.55);border-radius:3px;padding:1px 7px;margin:3px 4px 0 0;font-size:12px;color:#d8f1ff}
+.sys button.tag{background:transparent;font-family:var(--mono);cursor:pointer}
+.sys button.tag:hover{background:rgba(127,208,255,.15)}
+.sys .bar{height:7px;background:rgba(127,208,255,.15);border-radius:2px;overflow:hidden}
+.sys .bar i{display:block;height:100%;background:#7fd0ff}
+/* title page */
+.title{padding:54px 30px 40px;text-align:left;overflow:hidden}
+.ep{font-family:var(--display);font-size:14px;letter-spacing:.12em;display:inline-block;background:var(--ink);color:#fff;padding:4px 10px}
+.title h1{font-family:var(--display);font-size:clamp(46px,10vw,92px);line-height:.9;margin:18px 0 6px;letter-spacing:-.01em;text-transform:uppercase}
+.title .kr{font-family:var(--kr);font-size:clamp(26px,5vw,40px);color:var(--c1);margin:0}
+.title .by{font-size:13px;color:var(--ink-2);margin-top:14px}
+.speed{position:absolute;inset:0;pointer-events:none;opacity:.08;
+  background:repeating-conic-gradient(from 0deg at 85% 30%,var(--ink) 0deg 1.2deg,transparent 1.2deg 6deg)}
+/* generic */
+h3.ph{font-family:var(--display);font-size:22px;margin:0 0 4px;text-transform:uppercase;letter-spacing:.01em}
+.small{font-size:13px;color:var(--ink-2);line-height:1.55}
+.seg{display:inline-flex;border:2px solid var(--ink);background:#fff}
+.seg button{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:5px 11px}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button.on{background:var(--ink);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:12.5px;font-weight:600;border:2px solid var(--ink);background:#fff;padding:2px 9px;font-family:var(--body);cursor:pointer;color:var(--ink)}
+.chip.on{color:#fff}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+svg text{font-family:var(--body)}
+#uni{display:block;width:100%;height:auto}
+.node{cursor:pointer}
+.faded{opacity:.13}
+.tip{position:fixed;pointer-events:none;z-index:9;display:none;max-width:280px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:8px 12px;font-size:13px;line-height:1.45;box-shadow:3px 3px 0 var(--ink)}
+table.heat{border-collapse:collapse;width:100%;font-size:13px}
+table.heat th{font-weight:700;font-size:12px;padding:6px 4px;text-align:center;border-bottom:2px solid var(--ink)}
+table.heat td{text-align:center;padding:6px 4px;font-variant-numeric:tabular-nums;border:1px solid #fff}
+table.heat td.name{text-align:right;padding-right:10px;font-weight:500;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;border:none}
+.phr{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:14px;align-items:center;padding:8px 0;border-bottom:1.5px dashed #d8d3c6}
+.phr .q{font-family:var(--display);font-size:17px;text-transform:uppercase;letter-spacing:.01em}
+.cbar{display:grid;grid-template-columns:170px 1fr 92px;gap:10px;align-items:center;font-size:13.5px;margin:5px 0}
+.track{height:12px;border:2px solid var(--ink);background:#fff;position:relative}
+.track i{position:absolute;top:0;bottom:0}
+input.appraise{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--sys-line);color:#fff;font-family:var(--mono);font-size:14px;padding:10px 12px;outline:none;border-radius:3px}
+input.appraise::placeholder{color:#7ea6c6}
+.res div{padding:5px 8px;cursor:pointer;border-radius:3px}
+.res div:hover,.res div.on{background:rgba(127,208,255,.16)}
+.note{font-size:14.5px;line-height:1.7;color:#2a2a2e}
+.note p{margin:0 0 12px}
+.end{text-align:center;font-family:var(--display);letter-spacing:.2em;font-size:14px;padding:40px 0 10px}
+.next{text-align:center;font-size:13px;color:var(--ink-2)}
+@media (max-width:640px){
+  .panel{margin:0 10px}.capwrap{padding:0 10px}.panel.pad{padding:14px}
+  .phr{grid-template-columns:1fr}.cbar{grid-template-columns:110px 1fr 70px}
+  .cap,.bubble{max-width:100%}
+}
+</style>
+</head>
+<body>
+<div class="tip" id="tip"></div>
+<div class="strip">
+  <div class="topbar"><span><b>The Trope Census</b> · Episode 1</span><span id="topn"></span><div class="prog" id="prog"></div></div>
+
+  <!-- title page -->
+  <div class="gutter s"></div>
+  <div class="panel title tone"><div class="speed"></div>
+    <span class="ep">EP. 01</span>
+    <h1>The Trope<br>Census</h1>
+    <p class="kr">트로프 인구조사</p>
+    <p class="by">A 67 Superintelligence Labs investigation into manhwa, manhua and Asian web &amp; light novels</p>
+  </div>
+  <div class="gutter"></div>
+  <div class="capwrap"><span class="cap">Chapter 1. A man opens his eyes. He is twenty again. He remembers everything.</span></div>
+  <div class="gutter s"></div>
+  <div class="capwrap r"><span class="cap">You have read this before. Probably more than once. So we counted.</span></div>
+  <div class="gutter"></div>
+  <div class="panel tone-dark pad" style="padding:34px 26px">
+    <div class="sys" id="scan"></div>
+  </div>
+
+  <!-- universe -->
+  <div class="gutter l"></div>
+  <div class="capwrap"><span class="cap"><span class="chap">Ch. 2 · The map</span>Nobody wrote the trope list. Readers' own tags sorted themselves: tags that keep landing on the same series clumped into tropes, and tropes clumped into families.</span></div>
+  <div class="gutter s"></div>
+  <div class="panel" style="overflow:hidden">
+    <svg id="uni" viewBox="0 0 1000 760" role="img" aria-label="Map of tropes"></svg>
+    <div class="chips" id="fams" style="padding:0 14px 12px"></div>
+  </div>
+  <div class="gutter s"></div>
+  <div class="capwrap r"><span class="bubble r" style="font-size:14px">Bigger circle = more common. A line = these two show up together far more than chance. Tap one.</span></div>
+  <div class="gutter s"></div>
+  <div class="panel tone-dark pad"><div class="sys" id="info"></div></div>
+
+  <!-- rise and fall -->
+  <div class="gutter l"></div>
+  <div class="capwrap"><span class="cap"><span class="chap">Ch. 3 · Rise and fall</span>Which tropes took over, and when.</span></div>
+  <div class="gutter s"></div>
+  <div class="capwrap"><span class="bubble" id="riseTalk"></span></div>
+  <div class="gutter s"></div>
+  <div class="panel pad">
+    <div class="row">
+      <div class="seg" id="tsrc"><button data-v="named" class="on">Classic names</button><button data-v="emergent">Data-built</button></div>
+      <div class="seg" id="tseg"><button data-v="KR comics" class="on">Manhwa</button><button data-v="CN comics">Manhua</button></div>
+    </div>
+    <div class="chips" id="tchips"></div>
+    <svg id="tchart" viewBox="0 0 720 360" style="width:100%;height:auto"></svg>
+    <p class="small" style="margin:6px 0 0">Share of series starting each year that carry the trope (pick up to four). Only series with <span id="mintags"></span>+ reader tags count, since brand-new series are under-tagged; years with under 30 such series are skipped.</p>
+  </div>
+
+  <!-- where -->
+  <div class="gutter l"></div>
+  <div class="capwrap r"><span class="cap"><span class="chap">Ch. 4 · Home turf</span>Every trope has a country.</span></div>
+  <div class="gutter s"></div>
+  <div class="capwrap"><span class="bubble" id="whereTalk"></span></div>
+  <div class="gutter s"></div>
+  <div class="panel pad" style="overflow-x:auto">
+    <div class="seg" id="hsrc" style="margin-bottom:12px"><button data-v="named" class="on">Classic names</button><button data-v="emergent">Data-built</button></div>
+    <table class="heat" id="heat"></table>
+    <p class="small" style="margin:10px 0 0">% of series in each column carrying the trope. Novel columns are small samples: hints, not facts.</p>
+  </div>
+
+  <!-- pay -->
+  <div class="gutter l"></div>
+  <div class="capwrap"><span class="cap"><span class="chap">Ch. 5 · Does it pay?</span>Compared with similar series (same era, country, format, and equally well tagged), which tropes come with more readers?</span></div>
+  <div class="gutter s"></div>
+  <div class="panel pad">
+    <div class="seg" id="pmeasure" style="margin-bottom:8px"><button data-v="lists" class="on">Readers</button><button data-v="rating">Rating</button></div>
+    <svg id="pchart" viewBox="0 0 1000 640" style="width:100%;height:auto"></svg>
+    <p class="small" style="margin:6px 0 0">Dot = estimate, line = 95% range. Red/blue = clearly above/below zero; grey = can't tell. Association, not cause.</p>
+  </div>
+  <div class="gutter s"></div>
+  <div class="capwrap r"><span class="bubble r" id="payTalk"></span></div>
+
+  <!-- blurbs -->
+  <div class="gutter l"></div>
+  <div class="capwrap"><span class="cap"><span class="chap">Ch. 6 · What the blurbs started saying</span>No trope list at all here: just the phrases that spread fastest through comic synopses, 2010–17 vs 2020–25.</span></div>
+  <div class="gutter s"></div>
+  <div class="panel pad" id="phrases"></div>
+
+  <!-- tags vs synopsis -->
+  <div class="gutter l"></div>
+  <div class="capwrap r"><span class="cap"><span class="chap">Ch. 7 · What the tags miss</span>We also read every synopsis for the classic tropes. How much do reader tags miss?</span></div>
+  <div class="gutter s"></div>
+  <div class="panel pad" id="check"></div>
+
+  <!-- appraisal -->
+  <div class="gutter l"></div>
+  <div class="capwrap"><span class="cap"><span class="chap">Ch. 8 · Appraisal</span>Pick any series. See its trope DNA.</span></div>
+  <div class="gutter s"></div>
+  <div class="panel tone-dark pad"><div class="sys">
+    <div class="hd">[ SKILL: APPRAISAL ]</div>
+    <input class="appraise" id="q" placeholder="Name a series… Solo Leveling, Omniscient Reader, Lout of Count's Family" autocomplete="off">
+    <div class="res" id="res" style="margin-top:8px"></div>
+    <div id="dna" style="margin-top:10px" class="dim">Awaiting target.</div>
+  </div></div>
+
+  <!-- method -->
+  <div class="gutter l"></div>
+  <div class="panel pad tone" style="background:#fbf7ea"><h3 class="ph">Author's note</h3><div class="note" id="method"></div></div>
+  <div class="end">— END OF EPISODE 1 —</div>
+  <p class="next">Built <span id="built"></span> · Data: MangaUpdates API &amp; AniList API, not affiliated with either.<br>Next episode: the tropes inside the actual chapters.</p>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const $ = s => document.querySelector(s);
+const pct = (v, d=0) => v == null ? "–" : (v*100).toFixed(d) + "%";
+const SEGS = ["KR comics","CN comics","KR novels","CN novels","JP novels"];
+const SEGNAME = {"KR comics":"Manhwa","CN comics":"Manhua","KR novels":"KR novels","CN novels":"CN novels","JP novels":"JP novels"};
+const LINEHEX = ["#257de0","#f47230","#00b894","#6a4ce2"];
+const FAMHEX = ["#257de0","#f47230","#00b894","#f2a600","#ee7fac","#6a4ce2"];
+const OTHER = "#c9c6bd";
+const famColor = f => f >= 0 && f < FAMHEX.length ? FAMHEX[f] : OTHER;
+const tip = $("#tip");
+function showTip(e, html){ tip.innerHTML = html; tip.style.display = "block";
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - 300) + "px"; tip.style.top = Math.min(e.clientY + 16, innerHeight - 130) + "px"; }
+function hideTip(){ tip.style.display = "none"; }
+const el = (tag, attrs={}, parent) => { const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const short = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
+const M = DATA.meta, T = DATA.tropes;
+const namedBy = Object.fromEntries((DATA.named||[]).map(n => [n.name, n]));
+
+// reading progress bar
+addEventListener("scroll", () => { const h = document.documentElement; $("#prog").style.width = (100 * h.scrollTop / (h.scrollHeight - h.clientHeight)) + "%"; });
+$("#topn").textContent = `${M.n.toLocaleString()} series`;
+$("#mintags").textContent = M.minTags; $("#built").textContent = M.built;
+
+// ---------- scan window ----------
+$("#scan").innerHTML = `<div class="hd">[ SYSTEM ]</div>
+  <div style="margin-bottom:10px">Scan complete. You have read every rated series on the board.</div>
+  <div class="kv"><span>Series scanned</span><b>${M.n.toLocaleString()}</b></div>
+  ${SEGS.map(g => `<div class="kv"><span class="dim">&nbsp;&nbsp;${SEGNAME[g]}</span><span>${(M.segN[g]||0).toLocaleString()}</span></div>`).join("")}
+  <div class="kv"><span>Reader tags absorbed</span><b>${M.nCats.toLocaleString()}</b></div>
+  <div class="kv"><span>Tropes detected</span><b>${M.nTropes}</b></div>
+  <div class="kv"><span>Start years</span><b>${M.yearMin}–${M.yearMax}</b></div>
+  <div style="margin-top:10px;color:#ffe27a">Warning: tropes were not chosen by the author. They emerged from the data.</div>`;
+
+// ---------- universe ----------
+const uni = $("#uni"), W = 1000, H = 760, PAD = 60;
+const maxShare = Math.max(...T.map(t => t.share));
+const R = t => 5 + 24 * Math.sqrt(t.share / maxShare);
+const P = t => [PAD + t.x * (W - 2*PAD), PAD + t.y * (H - 2*PAD)];
+const bg = el("rect", {x:0, y:0, width:W, height:H, fill:"#fffdf7"}, uni);
+const tone = el("pattern", {id:"dots", width:8, height:8, patternUnits:"userSpaceOnUse"}, el("defs", {}, uni));
+el("circle", {cx:2, cy:2, r:1, fill:"#141414", opacity:0.09}, tone);
+el("rect", {x:0, y:0, width:W, height:H, fill:"url(#dots)"}, uni);
+const gE = el("g", {}, uni), gN = el("g", {}, uni), gL = el("g", {}, uni);
+const nbr = T.map(() => new Set());
+DATA.edges.forEach(e => { nbr[e.a].add(e.b); nbr[e.b].add(e.a); });
+const maxLift = Math.max(2, ...DATA.edges.map(e => e.lift));
+const edgeEls = DATA.edges.map(e => { const [x1,y1] = P(T[e.a]), [x2,y2] = P(T[e.b]);
+  return el("line", {x1,y1,x2,y2, stroke:"#141414", "stroke-width": 0.6 + 1.8*Math.log(e.lift)/Math.log(maxLift),
+    "stroke-opacity": 0.10 + 0.25*Math.log(e.lift)/Math.log(maxLift)}, gE); });
+let selected = 0;
+const tipFor = t => `<b>${esc(t.label)}</b><br>${pct(t.share,1)} of series · ${t.n.toLocaleString()}`;
+const nodeEls = T.map((t, i) => { const [x,y] = P(t), r = R(t);
+  const g = el("g", {class:"node", tabindex:0, role:"button", "aria-label":t.label}, gN);
+  el("circle", {cx:x+2.5, cy:y+2.5, r, fill:"#141414"}, g);
+  el("circle", {cx:x, cy:y, r, fill:famColor(t.fam), stroke:"#141414", "stroke-width":2}, g);
+  if (r > 12) el("ellipse", {cx:x - r*0.32, cy:y - r*0.36, rx:r*0.28, ry:r*0.16, fill:"#fff", opacity:0.55, transform:`rotate(-30 ${x - r*0.32} ${y - r*0.36})`}, g);
+  g.addEventListener("mouseenter", ev => { focusNode(i); showTip(ev, tipFor(t)); });
+  g.addEventListener("mousemove", ev => showTip(ev, tipFor(t)));
+  g.addEventListener("mouseleave", () => { focusNode(null); hideTip(); });
+  g.addEventListener("click", () => select(i));
+  g.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") select(i); });
+  return g; });
+const labelEls = T.map((t, i) => { const [x,y] = P(t);
+  const anchor = x < 170 ? "start" : x > W - 170 ? "end" : "middle", lx = anchor === "start" ? x - 8 : anchor === "end" ? x + 8 : x;
+  const tx = el("text", {x: lx, y: y + R(t) + 15, "text-anchor":anchor, "font-size": i < 10 ? 15 : 12.5, "font-weight": i < 10 ? 800 : 600,
+    fill:"#141414", "pointer-events":"none", "paint-order":"stroke", stroke:"#fffdf7", "stroke-width":4, "stroke-linejoin":"round"}, gL);
+  tx.textContent = short(t.label, 28); return tx; });
+const shownLabel = new Set();
+(function placeLabels(){ const boxes = [];
+  labelEls.forEach((tx, i) => { if (shownLabel.size >= 22) { tx.style.display = "none"; return; }
+    const b = tx.getBBox(), pad = 4;
+    const hit = boxes.some(o => b.x < o.x + o.width + pad && b.x + b.width + pad > o.x && b.y < o.y + o.height + pad && b.y + b.height + pad > o.y);
+    if (hit) tx.style.display = "none"; else { boxes.push(b); shownLabel.add(i); } }); })();
+function focusNode(i){
+  nodeEls.forEach((n, j) => n.classList.toggle("faded", i != null && j !== i && !nbr[i].has(j)));
+  edgeEls.forEach((e, k) => { const d = DATA.edges[k]; e.classList.toggle("faded", i != null && d.a !== i && d.b !== i); });
+  labelEls.forEach((l, j) => { l.style.display = (i == null ? (shownLabel.has(j) || j === selected) : (j === i || (shownLabel.has(j) && nbr[i].has(j)))) ? "" : "none"; });
+}
+$("#fams").innerHTML = (DATA.families||[]).slice(0, FAMHEX.length).map((f, k) =>
+  `<span class="chip" style="cursor:default" title="${esc(f.top.join(" · "))}"><span style="color:${FAMHEX[k]};-webkit-text-stroke:1px #141414">●</span> ${esc(short(f.name, 30))}</span>`).join("")
+  + ((DATA.families||[]).length > FAMHEX.length ? `<span class="chip" style="cursor:default"><span style="color:${OTHER};-webkit-text-stroke:1px #141414">●</span> smaller families</span>` : "");
+
+function effTxt(e, kind){
+  if (!e) return "–";
+  const [c, lo, hi] = e, clear = lo > 0 || hi < 0;
+  const v = kind === "lists" ? `${c > 0 ? "+" : ""}${(c*100).toFixed(0)}% readers` : `${c > 0 ? "+" : ""}${c.toFixed(2)} rating`;
+  return clear ? `<b style="color:${c > 0 ? "#ff9b9b" : "#9fd0ff"}">${v}</b>` : `<span class="dim">${v} (unclear)</span>`;
+}
+function spark(tr){
+  const w = 600, h = 110, ys = [], all = [];
+  for (const g of ["KR comics","CN comics"]) for (const y in (tr[g]||{})) { ys.push(+y); all.push(tr[g][y]); }
+  if (!ys.length) return `<div class="dim">Not enough well-tagged series per year to draw a trend.</div>`;
+  const x0 = Math.min(...ys), x1 = Math.max(...ys), vmax = Math.max(0.02, ...all);
+  const X = y => 8 + (y - x0) / Math.max(1, x1 - x0) * (w - 16), Y = v => h - 18 - v / vmax * (h - 32);
+  let s = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto"><line x1="8" x2="${w-8}" y1="${h-18}" y2="${h-18}" stroke="#7fd0ff" stroke-opacity=".4"/>`;
+  [["KR comics","#7fd0ff"],["CN comics","#ffb37f"]].forEach(([g, c]) => { const pts = Object.entries(tr[g]||{}).map(([y,v]) => `${X(+y)},${Y(v)}`);
+    if (pts.length > 1) s += `<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${pts.join(" ")}"/>`; });
+  s += `<text x="8" y="${h-3}" font-size="12" fill="#8fb6d6" font-family="JetBrains Mono,monospace">${x0}</text><text x="${w-8}" y="${h-3}" font-size="12" fill="#8fb6d6" text-anchor="end" font-family="JetBrains Mono,monospace">${x1}</text>`;
+  s += `<text x="${w-8}" y="12" font-size="12" fill="#8fb6d6" text-anchor="end" font-family="JetBrains Mono,monospace">peak ${pct(vmax)}</text></svg>`;
+  return s + `<div class="dim"><span style="color:#7fd0ff">━</span> manhwa &nbsp; <span style="color:#ffb37f">━</span> manhua</div>`;
+}
+function renderInfo(i){
+  const t = T[i], mx = Math.max(...SEGS.map(s => t.seg[s]||0), 0.01);
+  const nb = [...nbr[i]].map(j => [j, DATA.edges.find(e => (e.a===i&&e.b===j)||(e.b===i&&e.a===j)).lift]).sort((a,b) => b[1]-a[1]).slice(0, 6);
+  const fam = t.fam >= 0 && DATA.families ? DATA.families[t.fam].name : "";
+  $("#info").innerHTML = `<div class="hd">[ TROPE INFO ]</div>
+    <div style="font-size:19px;font-weight:700;color:#fff;font-family:var(--body);line-height:1.3">${esc(t.label)}</div>
+    ${t.blurb ? `<div style="margin:4px 0 6px;color:#cfe8ff">${esc(t.blurb)}</div>` : ""}
+    <div class="kv" style="margin-top:8px"><span>Rank</span><b>#${i+1} of ${T.length}</b></div>
+    <div class="kv"><span>Found in</span><b>${pct(t.share,1)} · ${t.n.toLocaleString()} series</b></div>
+    ${fam ? `<div class="kv"><span>Family</span><span><span style="color:${famColor(t.fam)}">●</span> ${esc(short(fam, 34))}</span></div>` : ""}
+    <div class="kv"><span>Readers</span><span>${effTxt(t.eff.lists, "lists")}</span></div>
+    <div class="kv"><span>Rating</span><span>${effTxt(t.eff.rating, "rating")}</span></div>
+    <div style="margin-top:12px" class="dim">Made of ${t.nMembers} reader tags:</div>
+    <div>${t.members.slice(0, 10).map(m => `<span class="tag">${esc(m)}</span>`).join("")}</div>
+    <div style="margin-top:12px" class="dim">Most-read carriers:</div>
+    <div style="color:#fff">${t.examples.map(e => `${esc(e.t)} <span class="dim">${e.ty}${e.y ? " " + e.y : ""}</span>`).join("<br>")}</div>
+    <div style="margin-top:12px" class="dim">Where it lives:</div>
+    ${SEGS.map(g => `<div style="display:grid;grid-template-columns:96px 1fr 44px;gap:8px;align-items:center"><span>${SEGNAME[g]}</span><div class="bar"><i style="width:${(t.seg[g]||0)/mx*100}%"></i></div><span style="text-align:right">${pct(t.seg[g])}</span></div>`).join("")}
+    <div style="margin-top:12px" class="dim">Share of new series by start year:</div>${spark(t.trend)}
+    ${nb.length ? `<div style="margin-top:10px" class="dim">Travels with:</div><div>${nb.map(([j,l]) => `<button class="tag" data-j="${j}">${esc(short(T[j].label, 30))} ×${l}</button>`).join("")}</div>` : ""}`;
+  $("#info").querySelectorAll("button[data-j]").forEach(b => b.onclick = () => select(+b.dataset.j));
+}
+function select(i){
+  selected = i;
+  nodeEls.forEach((n, j) => { const ring = n.querySelector(".ring"); if (ring) ring.remove();
+    if (j === i) { const c = n.children[1]; el("circle", {class:"ring", cx:c.getAttribute("cx"), cy:c.getAttribute("cy"), r:+c.getAttribute("r") + 6, fill:"none", stroke:"#141414", "stroke-width":2.5, "stroke-dasharray":"4 3"}, n); } });
+  focusNode(null); renderInfo(i);
+}
+select(0);
+
+// ---------- rise and fall ----------
+let tsrc = "named", tseg = "KR comics", tsel = [];
+const colorOf = new Map();
+function seriesSet(){
+  if (tsrc === "named") return DATA.named.map(n => ({key:n.name, label:n.name, trend:DATA.namedTrend[n.name]}));
+  return T.slice(0, 30).map(t => ({key:t.id, label:t.label, trend:t.trend}));
+}
+function defaultsFor(src){
+  if (src === "named") return ["Regression","System / status window","Villainess","Murim"].filter(w => namedBy[w]);
+  return T.slice(0, 3).map(t => t.id);
+}
+function setSrc(src){ tsrc = src; tsel = defaultsFor(src); colorOf.clear(); tsel.forEach((k, i) => colorOf.set(k, i)); drawChips(); drawTime(); }
+function drawChips(){
+  $("#tchips").innerHTML = seriesSet().map(s => { const on = tsel.includes(s.key);
+    return `<button class="chip ${on ? "on" : ""}" data-k="${esc(s.key)}" style="${on ? `background:${LINEHEX[colorOf.get(s.key)]}` : ""}">${esc(short(s.label, 32))}</button>`; }).join("");
+  $("#tchips").querySelectorAll("button").forEach(b => b.onclick = () => {
+    const k = b.dataset.k;
+    if (tsel.includes(k)) { tsel = tsel.filter(x => x !== k); colorOf.delete(k); }
+    else if (tsel.length < 4) { tsel.push(k); const used = new Set(colorOf.values()); colorOf.set(k, [0,1,2,3].find(c => !used.has(c))); }
+    drawChips(); drawTime(); });
+}
+function drawTime(){
+  const svg = $("#tchart"); svg.innerHTML = "";
+  const w = 720, h = 360, L = 48, Rr = 150, Tp = 14, B = 34;
+  const sets = seriesSet().filter(s => tsel.includes(s.key));
+  const pts = sets.map(s => Object.entries((s.trend||{})[tseg]||{}).map(([y,v]) => [+y, v]).sort((a,b) => a[0]-b[0]));
+  const ys = pts.flat().map(p => p[0]), vs = pts.flat().map(p => p[1]);
+  if (!ys.length) { el("text", {x:w/2, y:h/2, "text-anchor":"middle", fill:"#55555c", "font-size":16}, svg).textContent = "Pick a trope above"; return; }
+  const x0 = Math.min(...ys), x1 = Math.max(...ys), vmax = Math.max(0.05, ...vs) * 1.1;
+  const X = y => L + (y - x0) / Math.max(1, x1 - x0) * (w - L - Rr), Y = v => Tp + (1 - v / vmax) * (h - Tp - B);
+  const step = vmax > 0.4 ? 0.1 : vmax > 0.2 ? 0.05 : vmax > 0.08 ? 0.02 : 0.01;
+  for (let v = 0; v <= vmax + 1e-9; v += step) { el("line", {x1:L, x2:w-Rr, y1:Y(v), y2:Y(v), stroke: v === 0 ? "#141414" : "#e6e2d8", "stroke-width": v === 0 ? 2 : 1}, svg);
+    el("text", {x:L-8, y:Y(v)+4, "text-anchor":"end", "font-size":13, fill:"#55555c"}, svg).textContent = pct(v); }
+  for (let y = x0; y <= x1; y++) if ((y - x0) % 2 === 0 || x1 - x0 < 10)
+    el("text", {x:X(y), y:h-12, "text-anchor":"middle", "font-size":13, fill:"#55555c"}, svg).textContent = y;
+  const ends = [];
+  sets.forEach((s, k) => { const c = LINEHEX[colorOf.get(s.key)], p = pts[k]; if (!p.length) return;
+    el("polyline", {fill:"none", stroke:c, "stroke-width":3, "stroke-linejoin":"round", "stroke-linecap":"round", points:p.map(([y,v]) => `${X(y)},${Y(v)}`).join(" ")}, svg);
+    const [ly, lv] = p[p.length-1]; el("circle", {cx:X(ly), cy:Y(lv), r:4.5, fill:c, stroke:"#141414", "stroke-width":1.5}, svg);
+    ends.push({y:Y(lv), x:X(ly), label:s.label, c}); });
+  ends.sort((a,b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i-1].y < 18) ends[i].y = ends[i-1].y + 18;
+  ends.forEach(e => { el("rect", {x:e.x + 9, y:e.y - 5, width:10, height:10, fill:e.c, stroke:"#141414", "stroke-width":1.5}, svg);
+    el("text", {x:e.x + 24, y:e.y + 5, "font-size":14, fill:"#141414", "font-weight":700}, svg).textContent = short(e.label, 18); });
+  const cross = el("line", {y1:Tp, y2:h-B, stroke:"#141414", "stroke-width":1, "stroke-dasharray":"3 3", opacity:0}, svg);
+  const hit = el("rect", {x:L, y:Tp, width:w-L-Rr, height:h-Tp-B, fill:"transparent"}, svg);
+  hit.addEventListener("mousemove", ev => { const r = svg.getBoundingClientRect(); const sx = (ev.clientX - r.left) / r.width * w;
+    const yr = Math.round(x0 + (sx - L) / (w - L - Rr) * (x1 - x0)); cross.setAttribute("x1", X(yr)); cross.setAttribute("x2", X(yr)); cross.setAttribute("opacity", 1);
+    const rows = sets.map((s, k) => { const v = (pts[k].find(p => p[0] === yr)||[])[1];
+      return `<span style="color:${LINEHEX[colorOf.get(s.key)]}">■</span> ${esc(s.label)}: <b>${pct(v,1)}</b>`; }).join("<br>");
+    showTip(ev, `<b>${yr}</b> · ${SEGNAME[tseg]}<br>${rows}`); });
+  hit.addEventListener("mouseleave", () => { cross.setAttribute("opacity", 0); hideTip(); });
+}
+function segToggle(id, cb){ document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => {
+  document.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle("on", x === b)); cb(b.dataset.v); }); }
+segToggle("tsrc", setSrc); segToggle("tseg", v => { tseg = v; drawTime(); });
+setSrc("named");
+
+// headline sentences, computed from the data so they stay true
+(function(){
+  const avg = (tr, a, b) => { const v = Object.entries(tr||{}).filter(([y]) => y >= a && y <= b).map(([, v]) => v); return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null; };
+  let best = null;
+  for (const n of DATA.named||[]) { const tr = (DATA.namedTrend[n.name]||{})["KR comics"]; const e = avg(tr, 2010, 2014), l = avg(tr, 2019, 2023);
+    if (e != null && l != null && (!best || l - e > best.d)) best = {name:n.name, e, l, d:l - e}; }
+  $("#riseTalk").innerHTML = best ? `${esc(best.name)} went from <b>${pct(best.e)}</b> of new manhwa in 2010–14 to <b>${pct(best.l)}</b> in 2019–23. Biggest climber of the classic tropes.` : "Pick tropes below to compare.";
+  let top = null;
+  for (const n of DATA.named||[]) { const kr = n.seg["KR comics"]||0, cn = n.seg["CN comics"]||0;
+    if (cn > 0.03 && (!top || cn / Math.max(kr, 0.005) > top.r)) top = {name:n.name, kr, cn, r:cn / Math.max(kr, 0.005)}; }
+  $("#whereTalk").innerHTML = top ? `${esc(top.name)}? That's a manhua thing: <b>${pct(top.cn)}</b> of manhua vs <b>${pct(top.kr)}</b> of manhwa.` : "";
+  const big = T.filter(t => t.n >= 100);
+  const pos = big.filter(t => t.eff.lists && t.eff.lists[1] > 0).sort((a,b) => b.eff.lists[0] - a.eff.lists[0])[0];
+  const neg = big.filter(t => t.eff.lists && t.eff.lists[2] < 0).sort((a,b) => a.eff.lists[0] - b.eff.lists[0])[0];
+  $("#payTalk").innerHTML = pos ? `Biggest readership boost: <b>${esc(short(pos.label, 40))}</b> (+${Math.round(pos.eff.lists[0]*100)}%).` + (neg ? ` Biggest drag: <b>${esc(short(neg.label, 40))}</b> (${Math.round(neg.eff.lists[0]*100)}%).` : "") : "";
+})();
+
+// ---------- heat table ----------
+function heat(src){
+  const rows = src === "named" ? DATA.named.map(n => ({label:n.name, seg:n.seg})) : T.slice(0, 22).map(t => ({label:t.label, seg:t.seg}));
+  const mx = Math.max(0.01, ...rows.flatMap(r => SEGS.map(g => r.seg[g]||0)));
+  const ramp = ["#ffffff","#e3effd","#b6d5f8","#84b9f3","#519ced","#257de0","#1b64be","#0e3d7e"];
+  const bg = v => ramp[Math.min(ramp.length-1, Math.floor((v||0) / mx * (ramp.length - 0.001)))];
+  $("#heat").innerHTML = `<tr><th></th>${SEGS.map(g => `<th>${SEGNAME[g]}<br><span style="font-weight:400;color:#8a8a92">n=${(M.segN[g]||0).toLocaleString()}</span></th>`).join("")}</tr>` +
+    rows.map(r => `<tr><td class="name" title="${esc(r.label)}">${esc(short(r.label, 34))}</td>${SEGS.map(g => { const v = r.seg[g]||0;
+      return `<td style="background:${bg(v)};color:${v/mx > 0.6 ? "#fff" : "#141414"};font-weight:${v/mx > 0.6 ? 700 : 400}">${pct(v)}</td>`; }).join("")}</tr>`).join("");
+}
+segToggle("hsrc", heat); heat("named");
+
+// ---------- does it pay ----------
+function pay(kind){
+  const svg = $("#pchart"); svg.innerHTML = "";
+  const rows = T.filter(t => t.eff[kind]).slice(0, 24).map(t => ({label:t.label, e:t.eff[kind]})).sort((a,b) => b.e[0] - a.e[0]);
+  const w = 720, L = 260, Rr = 24, rowH = 24, Tp = 8, h = Tp + rows.length * rowH + 42;
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  const lo = Math.min(0, ...rows.map(r => r.e[1])), hi = Math.max(0, ...rows.map(r => r.e[2]));
+  const X = v => L + (v - lo) / Math.max(1e-9, hi - lo) * (w - L - Rr);
+  const fmt = v => kind === "lists" ? `${v > 0 ? "+" : ""}${Math.round(v*100)}%` : `${v > 0 ? "+" : ""}${v.toFixed(2)}`;
+  const span = hi - lo, st = kind === "lists" ? (span > 1.5 ? 0.5 : span > 0.6 ? 0.2 : 0.1) : (span > 1 ? 0.25 : span > 0.4 ? 0.1 : 0.05);
+  for (let v = Math.ceil(lo/st)*st; v <= hi + 1e-9; v += st) { const zero = Math.abs(v) < 1e-9;
+    el("line", {x1:X(v), x2:X(v), y1:Tp, y2:h-32, stroke: zero ? "#141414" : "#e6e2d8", "stroke-width": zero ? 2 : 1}, svg);
+    el("text", {x:X(v), y:h-12, "text-anchor":"middle", "font-size":13, fill:"#55555c"}, svg).textContent = fmt(v); }
+  rows.forEach((r, i) => { const y = Tp + i*rowH + rowH/2, [c, l, u] = r.e, clear = l > 0 || u < 0;
+    const col = clear ? (c > 0 ? "#d93a3b" : "#257de0") : "#a3a3aa";
+    el("text", {x:L-12, y:y+4.5, "text-anchor":"end", "font-size":12.5, fill:"#141414", "font-weight":500}, svg).textContent = short(r.label, 38);
+    el("line", {x1:X(l), x2:X(u), y1:y, y2:y, stroke:col, "stroke-width":3, "stroke-linecap":"round"}, svg);
+    el("circle", {cx:X(c), cy:y, r:5, fill:col, stroke:"#141414", "stroke-width":2}, svg);
+    const hit = el("rect", {x:0, y:y-rowH/2, width:w, height:rowH, fill:"transparent"}, svg);
+    hit.addEventListener("mousemove", ev => showTip(ev, `<b>${esc(r.label)}</b><br>${kind === "lists" ? "Readers" : "Rating"}: <b>${fmt(c)}</b><br>95% range ${fmt(l)} to ${fmt(u)}`));
+    hit.addEventListener("mouseleave", hideTip); });
+}
+segToggle("pmeasure", pay); pay("lists");
+
+// ---------- phrases ----------
+(function(){
+  const ph = DATA.phrases; if (!ph.length) { $("#phrases").innerHTML = `<p class="small">Not enough synopses yet.</p>`; return; }
+  const mx = Math.max(...ph.map(p => p.b));
+  $("#phrases").innerHTML = ph.map(p => `<div class="phr"><div class="q">“${esc(p.p)}”</div>
+    <div><svg viewBox="0 0 210 20" style="width:100%;height:20px"><line x1="6" x2="204" y1="10" y2="10" stroke="#e6e2d8" stroke-width="2"/>
+    <line x1="${6+p.a/mx*198}" x2="${6+p.b/mx*198}" y1="10" y2="10" stroke="#141414" stroke-width="2.5"/>
+    <circle cx="${6+p.a/mx*198}" cy="10" r="4.5" fill="#fff" stroke="#141414" stroke-width="2"/><circle cx="${6+p.b/mx*198}" cy="10" r="6" fill="#f47230" stroke="#141414" stroke-width="2"/></svg>
+    <div class="small" style="font-size:12px">${pct(p.a,1)} → <b style="color:#141414">${pct(p.b,1)}</b> of blurbs</div></div></div>`).join("");
+})();
+
+// ---------- tags vs synopsis ----------
+(function(){
+  const c = DATA.check; if (!c.length) { $("#check").innerHTML = `<p class="small">No synopsis check yet.</p>`; return; }
+  const mx = Math.max(...c.map(r => r.tagged + r.synopsis_but_not_tagged));
+  const missed = c.reduce((a, r) => a + r.synopsis_but_not_tagged, 0), tagged = c.reduce((a, r) => a + r.tagged, 0);
+  $("#check").innerHTML = `<p style="margin:0 0 10px;font-weight:600">Across these tropes, synopses add <b>${Math.round(100*missed/Math.max(1,tagged))}%</b> on top of what readers tagged. Tags catch most of it; blurbs are short.</p>
+    <div class="small" style="margin-bottom:8px"><span style="display:inline-block;width:12px;height:12px;background:#257de0;border:2px solid #141414;vertical-align:-2px"></span> found in reader tags &nbsp;
+    <span style="display:inline-block;width:12px;height:12px;background:#f2a600;border:2px solid #141414;vertical-align:-2px"></span> only in the synopsis</div>` +
+    c.map(r => `<div class="cbar"><span>${esc(r.trope)}</span>
+    <div class="track"><i style="left:0;width:${r.tagged/mx*100}%;background:#257de0"></i><i style="left:${r.tagged/mx*100}%;width:${r.synopsis_but_not_tagged/mx*100}%;background:#f2a600"></i></div>
+    <span class="small">${r.tagged.toLocaleString()} + ${r.synopsis_but_not_tagged.toLocaleString()}</span></div>`).join("");
+})();
+
+// ---------- appraisal ----------
+(function(){
+  const S = DATA.series, norm = s => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const idx = S.map(s => norm(s[0]));
+  function show(k){ const s = S[k];
+    const tr = s[3].slice().sort((a, b) => T[a].share - T[b].share);
+    $("#dna").innerHTML = `<div style="color:#fff;font-size:16px;font-weight:700;font-family:var(--body)">${esc(s[0])}</div>
+      <div class="kv"><span>Type</span><b>${s[1] === "No" ? "Novel" : "Comic"}${s[2] ? " · " + s[2] : ""}</b></div>
+      <div class="kv"><span>On reader lists</span><b>${s[4].toLocaleString()}</b></div>
+      <div class="kv"><span>Tropes</span><b>${tr.length}</b></div>
+      <div style="margin-top:8px">${tr.map(j => `<button class="tag" data-j="${j}">${esc(short(T[j].label, 34))} <span class="dim">${pct(T[j].share)}</span></button>`).join("")}</div>
+      <div class="dim" style="margin-top:8px">Rarest first. Rare tropes say more about a series than common ones.</div>`;
+    $("#dna").classList.remove("dim");
+    $("#dna").querySelectorAll("button").forEach(b => b.onclick = () => { select(+b.dataset.j); $("#uni").scrollIntoView({behavior:"smooth", block:"center"}); }); }
+  $("#q").addEventListener("input", e => { const q = norm(e.target.value);
+    if (q.length < 2) { $("#res").innerHTML = ""; return; }
+    const cur = []; for (let i = 0; i < S.length && cur.length < 8; i++) if (idx[i].includes(q)) cur.push(i);
+    $("#res").innerHTML = cur.length ? cur.map(i => `<div data-i="${i}">› ${esc(S[i][0])} <span class="dim">${S[i][2]||""}</span></div>`).join("") : `<div class="dim">Target not found in the census.</div>`;
+    $("#res").querySelectorAll("div[data-i]").forEach(d => d.onclick = () => { $("#res").querySelectorAll("div").forEach(x => x.classList.remove("on")); d.classList.add("on"); show(+d.dataset.i); }); });
+})();
+
+// ---------- author's note ----------
+$("#method").innerHTML = `
+<p><b>Where the data comes from.</b> The MangaUpdates API: every manhwa, manhua and novel entry with at least 3 reader ratings (${M.n.toLocaleString()} series), with its reader-voted tags, rating, reading-list counts and synopsis. Country comes from AniList. NovelUpdates, where most translated Korean and Chinese web novels get tagged, blocks automated access, so novels are a thin slice here.</p>
+<p><b>Nobody picked the tropes.</b> Tags that sit on enough series are linked when they turn up together far more than chance. That network splits into tight groups, and each group is a trope. The groups split again into families. The names on them are ours; what goes in them is the data's. Appearance tags (hair colour and so on) and explicit-content tags aren't story tropes, so they're left out of the grouping. The "classic names" views are the one place a list is used: familiar names found in tags or in synopsis text, kept because people search for them.</p>
+<p><b>Readers and rating.</b> Each trope is compared with series from the same era, country and format that are just as heavily tagged. That last part matters: popular series collect far more tags, which would otherwise make every trope look popular.</p>
+<p><b>Don't trust this too much.</b> Tags are crowd-sourced and favour what people already read. New series are under-tagged, so the last year or two dip partly for that reason. "Popular" means MangaUpdates readers, a mostly English-speaking crowd, not readers in Korea or China. All of it is association, not cause.</p>`;
+</script>
+</body>
+</html>

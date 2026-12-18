@@ -1,0 +1,339 @@
+category,trope_id,category_series
+Male Protagonist,T00,1234
+Monster/s,T00,541
+Game Elements,T00,493
+System,T00,296
+Level System,T00,178
+Dungeon/s,T00,177
+Super Power/s,T00,161
+Skill/s,T00,159
+Misunderstanding/s,T01,844
+Flashback/s,T01,559
+Jealousy,T01,386
+Amnesia,T01,318
+Past Encounter,T01,216
+Love Confession/s,T01,184
+Rumor/s,T01,158
+Lack of Communication,T01,142
+Unexpressed Feeling/s,T01,139
+Magic,T02,1262
+Fantasy World,T02,533
+Mage/s,T02,373
+Curse/s,T02,314
+Witch/es,T02,144
+Demon/s,T03,470
+Transported to Another World,T03,404
+God/s,T03,342
+Dragon/s,T03,339
+Demon Lord/King,T03,212
+Elf/ves,T03,198
+Magic Item/s,T03,158
+Goddess/es,T03,145
+Godly Powers,T03,137
+Hero/es,T03,115
+Rape,T04,1062
+Blackmail,T04,343
+Sexual Assault,T04,326
+Rape as a Start of Relationship,T04,172
+Sexual Coercion,T04,165
+Sexual Harassment,T04,144
+Sexual Abuse,T04,144
+Toxic Relationship,T04,138
+Handsome Male Lead,T05,1352
+Beautiful Female Lead,T05,1084
+Older Female Younger Male,T06,406
+Cheating/Infidelity,T06,356
+Reverse Harem,T06,222
+Breakup/s,T06,200
+Multiple Love Interests,T06,159
+LGBT Character/s,T06,146
+Cheating Husband,T06,139
+Ex-Boyfriend/s,T06,138
+Bisexual Character/s,T06,136
+LGBT Scenes,T06,115
+Beautiful Female Character/s,T06,113
+Lesbian Character/s,T06,113
+Royalty,T07,1102
+Prince/s,T07,522
+Maid/s,T07,220
+Prince Male Lead,T07,165
+Princess Female Lead,T07,111
+Dead Family Member/s,T08,632
+Time Skip,T08,472
+Dead Parent/s,T08,437
+Death of Loved One/s,T08,337
+Dead Mother,T08,152
+Past Plays a Big Role,T09,687
+Orphan/s,T09,418
+Tragic Past,T09,411
+Mysterious Elements,T09,133
+Plot Twist,T09,118
+University/Post-Secondary Student/s,T10,718
+Cohabitation,T10,425
+University/College,T10,410
+Roommates,T10,136
+Rich Male Lead,T11,461
+Arrogant Male Lead,T11,273
+Cold Male Lead,T11,254
+Debt/s,T11,234
+Poor Female Lead,T11,130
+Debt-Motivated Protagonist,T11,121
+Poor Protagonist,T11,120
+Cultivation,T12,531
+Martial Artist/s,T12,319
+Xianxia,T12,194
+Murim,T12,165
+Sect/s,T12,142
+Master-Disciple Relationship,T12,122
+Wuxia,T12,111
+Spirit/s,T13,277
+Ghost/s,T13,245
+Survival,T13,180
+Supernatural Element/s,T13,168
+Death,T13,158
+Possession,T13,153
+Zombie/s,T13,148
+Seeing Things Other Humans Can't,T13,136
+Apocalypse,T13,118
+Strong Female Lead,T14,936
+Smart Female Lead,T14,513
+Talented Female Lead,T14,124
+Human-Nonhuman Relationship,T15,397
+Animal Characteristic/s,T15,256
+Vampire/s,T15,229
+Transformation/s,T15,206
+Animal Transformation,T15,134
+Cat/s,T15,124
+Shape-Shifter/s,T15,114
+Time Rewind,T16,605
+Regression,T16,287
+Regressor Protagonist,T16,153
+Regressed Female Lead,T16,144
+Regret,T16,123
+Regressed Male Lead,T16,119
+Nobility/Aristocracy,T17,1390
+European Ambience,T18,1386
+Childhood Friend/s,T19,731
+First Love,T19,362
+Childhood Friends Become Lovers,T19,150
+Childhood Love,T19,136
+Arrogant Character/s,T20,429
+Attempted Murder,T20,374
+Short Chapter/s,T20,186
+Weak Plot Continuity,T20,126
+Sudden Strength Gain,T20,125
+Sudden Acquisition of Power/s,T20,120
+Special Ability/ies,T21,801
+Hidden Past,T21,220
+Hidden Power/s,T21,159
+Female Fighter/s,T21,151
+Reincarnation,T22,731
+Memories of Past Life,T22,246
+Past Life/ves Play/s a Big Role,T22,209
+Past Life/ves,T22,144
+Revenge,T23,976
+Appearance Changes,T23,182
+Personality Change/s,T23,166
+High School Student/s,T24,467
+High School,T24,327
+Friendship,T24,326
+School,T24,141
+Twin/s,T25,268
+Brother/s,T25,240
+Sibling/s,T25,208
+Sister/s,T25,183
+Family,T25,154
+Brother and Sister,T25,134
+Betrayal,T26,609
+Family Drama,T26,238
+Manipulative Character/s,T26,173
+Framed,T26,152
+Smart Male Lead,T27,489
+Smart Protagonist,T27,339
+Ruthless Male Lead,T27,181
+Cunning Male Lead,T27,152
+Strong Male Lead,T28,1143
+Modern Era,T29,918
+CEO/s,T29,224
+Secret Identity,T30,745
+Cross-dressing,T30,283
+Female Disguised as Male,T30,111
+Female Protagonist,T31,1117
+Age Gap,T32,615
+Older Seme Younger Uke,T32,369
+Kind Seme,T32,128
+Arranged Marriage,T33,337
+Married Couple,T33,232
+Marriage,T33,202
+Pregnancy,T33,169
+Marriage Proposal,T33,126
+Transmigration,T34,638
+Transmigrated into a Book World,T34,276
+Transmigrated as a Side/Extra/Mob Character,T34,129
+Reunion/s,T35,488
+Masculine Uke,T35,219
+Reencounter,T35,165
+One-Night Stand,T35,151
+Protagonist Strong from the Start,T36,315
+Strong Protagonist,T36,239
+Overpowered Protagonist,T36,196
+Overpowered Male Lead,T36,144
+Hiding Power/s,T36,111
+Isekai,T37,1001
+Male Lead Falls in Love First,T38,822
+Blushing Male Lead,T38,151
+Character Growth,T39,331
+Hard-Working Protagonist,T39,239
+Female Lead Falls in Love First,T39,212
+Determined Protagonist,T39,158
+Actor/s,T40,260
+Entertainment Industry,T40,190
+Celebrity/ies,T40,175
+Idol/s,T40,174
+Showbiz,T40,140
+Office Worker/s,T41,332
+Boss-Subordinate Relationship,T41,300
+Office Romance,T41,133
+Coworker/s,T41,131
+Adult Couple,T42,318
+Adult Protagonist,T42,225
+Adult Male Lead,T42,205
+Adult Female Lead,T42,147
+War/s,T43,306
+Romantic Subplot,T43,183
+Military,T43,157
+Kingdom/s,T43,125
+Travel/Journey,T43,120
+Love Triangle/s,T44,727
+Bishounen,T44,153
+Attempted Rape,T45,294
+Gangster/s,T45,163
+Mafia/Mobster,T45,149
+Gang/s,T45,134
+Violent Character/s,T45,116
+Multiple Couples,T46,284
+Gay Uke,T46,181
+Multiple Protagonists,T46,122
+Gay Seme,T46,121
+Homophobia,T46,119
+Traumatic Past,T47,510
+Trauma,T47,312
+Kidnapping/s,T48,386
+Drug/s,T48,177
+Prostitution,T48,132
+Drugged,T48,122
+Unrequited Love,T49,647
+Crush/es,T49,158
+Slow Romance,T50,351
+Enemies Become Lovers,T50,161
+Bickering Love,T50,146
+Love-Hate Relationship,T50,139
+Older Uke Younger Seme,T51,769
+Kind Male Lead,T52,292
+Kind Female Lead,T52,227
+Kind Protagonist,T52,124
+Cute Female Lead,T52,120
+Princess/es,T53,321
+Emperor/s,T53,299
+King/s,T53,123
+Murder/s,T54,599
+Police,T54,124
+Slavery,T55,245
+Master-Servant Relationship,T55,239
+Servant/s,T55,119
+Empire/s,T55,112
+Omegaverse,T56,331
+Alpha x Omega,T56,206
+Male Pregnancy,T56,156
+Abuse of Power,T57,384
+Corruption,T57,307
+Ancient China,T58,287
+Doctor/s,T58,196
+Poison/s,T58,176
+Student/s,T59,225
+Academy,T59,162
+Teacher/s,T59,144
+Student-Teacher Relationship,T59,120
+Assassin/s,T60,267
+Murderer/s,T60,205
+Assassination Attempt/s,T60,177
+Reincarnated in Another World,T61,266
+Age Progression,T61,137
+Child Protagonist,T61,128
+Doting Family Member/s,T61,116
+Suicide/s,T62,229
+Attempted Suicide,T62,167
+Angst,T62,129
+Depression,T62,119
+Bullying,T63,520
+Bullied Male Lead,T63,124
+Older Male Younger Female,T64,330
+Naive Female Lead,T64,148
+Dumb Female Lead,T64,146
+Rich Character/s,T65,240
+Rich Family,T65,210
+Rich Female Lead,T65,152
+Unrequited Love Becomes Requited,T66,327
+Cute Uke,T66,134
+Uke Falls in Love First,T66,130
+Possessive Male Lead,T67,230
+Changed by Love,T67,125
+Jealous Male Lead,T67,124
+Protective Male Lead,T67,111
+Blood and Gore,T68,239
+Dark Ambience,T68,223
+Antihero / Antiheroine,T68,112
+Weak to Strong,T69,446
+Weak Male Lead,T69,112
+Time Travel,T70,283
+Changing Fate,T70,133
+Brother-Sister Relationship,T70,111
+Training,T71,197
+Young Male Lead,T71,164
+Tsundere Character/s,T71,157
+Seme Falling in Love First,T72,397
+Chasing After Love Interest,T72,117
+Noble Male Lead,T73,195
+Duke Male Lead,T73,191
+Marriage of Convenience,T73,125
+Child Abuse,T74,253
+Abandoned Child/ren,T74,126
+Childcare,T74,125
+Knight/s,T75,380
+Priest/s,T75,113
+Liar/s,T76,193
+Deception,T76,181
+Hidden Motive,T76,116
+Abusive Family Member/s,T77,314
+Adopted Protagonist,T77,144
+Friends Become Lovers,T78,262
+Popular Male Lead,T78,193
+Handsome Uke,T79,173
+Affectionate Seme,T79,138
+Puppy-like Seme,T79,137
+Politics Involving Royalty,T80,312
+Bodyguard/s,T80,115
+Torture,T81,162
+Psychopath/s,T81,142
+Twisted Character/s,T81,120
+Appearance Different from Personality,T82,233
+Unexpected Feeling/s,T82,188
+Manipulation,T83,247
+Manipulative Male Lead,T83,170
+Strong Character/s,T84,250
+Comedic Undertone,T84,159
+Capable Female Lead,T85,144
+Hard-Working Female Lead,T85,114
+Determined Female Lead,T85,111
+Obsessive Character/s,T86,182
+Stalker/s,T86,166
+Confinement,T87,215
+Injury/ies,T87,121
+Historical Fiction,T88,188
+Concubine/s,T88,142
+Illegitimate Child/ren,T89,185
+Half-Sibling/s,T89,142
+Villainess/es,T90,191
+Transmigrated as the Villain/ess,T90,117
+Abusive Father,T91,165
+Abusive Parent/s,T91,112
